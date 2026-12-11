@@ -3,11 +3,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
-    dependencies = [
-        ('hello', '0001_initial'),
-    ]
-
     operations = [
         migrations.CreateModel(
             name='Pokedex',
@@ -73,9 +68,6 @@ class Migration(migrations.Migration):
             options={
                 'ordering': ['name'],
             },
-        ),
-        migrations.DeleteModel(
-            name='Visit',
         ),
         migrations.AddField(
             model_name='pokedex',
