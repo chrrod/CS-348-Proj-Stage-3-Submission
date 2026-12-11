@@ -1,0 +1,12 @@
+{% extends "hello/base.html" %}
+{% block content %}
+<h1>{% if object %}Edit{% else %}New{% endif %} {{ label }}</h1>
+<form method="post" class="card crud">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <p>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn grey" href="{% url prefix|add:'_list' %}">Cancel</a>
+  </p>
+</form>
+{% endblock %}

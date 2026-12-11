@@ -1,0 +1,54 @@
+{% extends "hello/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="get" class="card filters">
+  {% for field in filter_form %}
+    <div>{{ field.label_tag }} {{ field }} {{ field.errors }}</div>
+  {% endfor %}
+  <div style="flex-direction:row; gap:8px;">
+    <button class="btn" type="submit">Filter</button>
+    <a class="btn grey" href="{% url prefix|add:'_list' %}">Reset</a>
+  </div>
+</form>
+
+<p><a class="btn" href="{% url prefix|add:'_create' %}">+ Add new</a></p>
+{% if summary %}
+<div class="card">
+  <strong>Summary statistics</strong>
+  <table style="margin-top:8px;">
+    {% for label, value in summary %}<tr><th style="width:230px;">{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<table>
+  <thead>
+    <tr>
+      {% for label, link in headers %}
+        <th>{% if link %}<a href="{{ link }}">{{ label }} &#8645;</a>{% else %}{{ label }}{% endif %}</th>
+      {% endfor %}
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for cells, edit_url, delete_url in rows %}
+      <tr>
+        {% for c in cells %}<td>{{ c }}</td>{% endfor %}
+        <td><a href="{{ edit_url }}">Edit</a> | <a href="{{ delete_url }}">Delete</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="{{ headers|length|add:1 }}">No records found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if is_paginated %}
+<div class="pager">
+  {% if page_obj.has_previous %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">&laquo; Prev</a>{% endif %}
+  Page {{ page_obj.number }} of {{ paginator.num_pages }}
+  {% if page_obj.has_next %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">Next &raquo;</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

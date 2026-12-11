@@ -1,0 +1,10 @@
+{% extends "hello/base.html" %}
+{% block content %}
+<h1>Delete {{ label }}</h1>
+<form method="post" class="card">
+  {% csrf_token %}
+  <p>Are you sure you want to delete <strong>{{ object }}</strong>? This cannot be undone.</p>
+  <button class="btn danger" type="submit">Yes, delete</button>
+  <a class="btn grey" href="{% url prefix|add:'_list' %}">Cancel</a>
+</form>
+{% endblock %}
