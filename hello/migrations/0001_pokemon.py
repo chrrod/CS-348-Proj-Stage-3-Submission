@@ -13,7 +13,7 @@ class Migration(migrations.Migration):
             ],
             options={
                 'verbose_name_plural': 'pokedex entries',
-                'ordering': ['index', 'pokemon__name'],
+                'ordering': ['index'],
             },
         ),
         migrations.CreateModel(
